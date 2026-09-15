@@ -10,14 +10,10 @@ do_install_append() {
         sed -i -e '/PathChanged=.*/aUnit=coredump-upload.service'  ${D}${systemd_unitdir}/system/coredump-upload.path
         sed -i -- 's/WantedBy=.*/WantedBy=wan-initialized.target/g' ${D}${systemd_unitdir}/system/coredump-upload.path
         sed -i -- 's/WantedBy=.*/WantedBy=wan-initialized.target/g' ${D}${systemd_unitdir}/system/coredump-upload.service
-
 }
 
 do_configure_prepend() {
-    if [ "${IS_EXTENDER}" = "false" ]; then
         sed -i -e 's/ -lrfcapi//g' ${WORKDIR}/git/c_sourcecode/src/Makefile.am
-    fi
-    
 }
 
 SYSTEMD_SERVICE_${PN}_append = " coredump-upload.service \
@@ -26,7 +22,9 @@ SYSTEMD_SERVICE_${PN}_append = " coredump-upload.service \
                                  minidump-on-bootup-upload.timer \
 "
 
+IS_EXTENDER = "false"
+IS_EXTENDER_extender = "true"
+
 DEPENDS_append = "${@bb.utils.contains('IS_EXTENDER', 'true', '', ' utopia', d)}"
-LDFLAGS_append = "${@bb.utils.contains('IS_EXTENDER', 'true', '', ' -lsyscfg -lsysevent', d)}"
-EXTRA_OEMAKE_append = "${@bb.utils.contains('IS_EXTENDER', 'true', '', ' LIBS=\'-lsysevent -lsyscfg\'', d)}"
+EXTRA_OEMAKE_append = "${@bb.utils.contains('IS_EXTENDER', 'true', '', ' LIBS=-lsyscfg\\ -lsysevent', d)}"
 CFLAGS_append = "${@bb.utils.contains('IS_EXTENDER', 'true', '', ' -DBROADBAND', d)}"
