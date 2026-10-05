@@ -184,14 +184,14 @@ case $1 in
         ;;
 
     -mwo_broker)
-        mode=`syscfg get mwo_mqtt_config`
+        mode=`syscfg get mwo_mqtt_local_mosq`
         IP=${mode%:*}
         echo $IP
         shift 1
         ;;
 
     -mwo_port)
-        mode=`syscfg get mwo_mqtt_config`
+        mode=`syscfg get mwo_mqtt_local_mosq`
         PORT=${mode##*:}
         echo $PORT
         shift 1
