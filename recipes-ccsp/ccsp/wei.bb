@@ -5,9 +5,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 # To trigger builds, change the SRC_URI to point to forked version in github with correct BRANCH where
 # the changes are merged before creating a pull request to github.com/rdk-gdcs/wei
+
 SRC_URI = "git://github.com/rdk-gdcs/wei.git;protocol=https;branch=main;name=wei"
 
-SRCREV_wei = "7f3587e6208a815b37a713036a192eb05821b484"
+SRCREV_wei = "63ec4580070ee9c1b987fb173caea3d00be9d090"
 
 SRCREV_FORMAT = "wei"
 PV = "${RDK_RELEASE}+git${SRCPV}"
