@@ -1,8 +1,8 @@
 SUMMARY = "Advanced Security Agent"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
-DEPENDS = "ccsp-common-library webconfig-framework utopia dbus rdk-logger hal-platform hal-cm trower-base64 msgpack-c"
-DEPENDS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
+DEPENDS = "ccsp-common-library webconfig-framework utopia dbus rdk-logger hal-platform hal-cm trower-base64 msgpack-c libev"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 require recipes-ccsp/ccsp/ccsp_common.inc
 
 SRC_URI = "${CMF_GITHUB_ROOT}/advanced-security;protocol=https;${BRANCH_ccsp_adv_security}"
@@ -15,6 +15,7 @@ LDFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'safec', ' `pkg-c
 LDFLAGS:remove:wrynose = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'safec', ' `pkg-config --libs libsafec`', '', d)}"
 LDFLAGS:append:wrynose = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' -lsafec ', '', d)}"
 CFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
+CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'CONFIG_IEEE80211BE', ' -DMLO_SUPPORTED', '', d)}"
 CFLAGS:append = " \
     -I${STAGING_INCDIR}/libevent \
     -I${STAGING_INCDIR}/dbus-1.0 \
@@ -37,7 +38,13 @@ S = "${UNPACKDIR}/${PN}-${PV}"
 CFLAGS += " -Wall -Werror -Wextra "
 
 do_compile:prepend () {
-       (${PYTHON} ${STAGING_BINDIR_NATIVE}/dm_pack_code_gen.py ${S}/config/TR181-AdvSecurity.xml ${S}/source/AdvSecuritySsp/dm_pack_datamodel.c)
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', 'true', 'false', d)}; then
+        sed -i '2i <?define WIFI_DATA_COLLECTION=True?>' ${S}/config/TR181-AdvSecurity.xml
+    fi
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'CONFIG_IEEE80211BE', 'true', 'false', d)}; then
+        sed -i '2i <?define MLO_SUPPORTED=True?>' ${S}/config/TR181-AdvSecurity.xml
+    fi
+    (${PYTHON} ${STAGING_BINDIR_NATIVE}/dm_pack_code_gen.py ${S}/config/TR181-AdvSecurity.xml ${S}/source/AdvSecuritySsp/dm_pack_datamodel.c)
 }
 
 inherit autotools coverity ${@bb.utils.contains_any("DISTRO_FEATURES", "kirkstone wrynose", "python3native", "pythonnative", d)} breakpad-logmapper

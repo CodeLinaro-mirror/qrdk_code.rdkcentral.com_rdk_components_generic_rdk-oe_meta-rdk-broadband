@@ -19,13 +19,13 @@ do_install:append() {
 
     #config File
     rm -rf ${D}${sysconfdir}/chrony.conf 
-    install -m 0644 ${WORKDIR}/chrony.conf ${D}${sysconfdir}/
-    install -m 0644 ${WORKDIR}/rdk_chrony.conf ${D}${sysconfdir}/
-    install -m 0755 ${WORKDIR}/build_chrony_config.sh ${D}${base_libdir}/rdk  
+    install -m 0644 ${UNPACKDIR}/chrony.conf ${D}${sysconfdir}/
+    install -m 0644 ${UNPACKDIR}/rdk_chrony.conf ${D}${sysconfdir}/
+    install -m 0755 ${UNPACKDIR}/build_chrony_config.sh ${D}${base_libdir}/rdk
 
     # service to start chrony
     rm -rf ${D}${systemd_unitdir}/system/chronyd.service
-    install -m 0644 ${WORKDIR}/chronyd.service ${D}${systemd_unitdir}/system/
+    install -m 0644 ${UNPACKDIR}/chronyd.service ${D}${systemd_unitdir}/system/
 
 
 }
