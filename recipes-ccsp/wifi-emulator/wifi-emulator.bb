@@ -14,7 +14,7 @@ SRCREV_cpp-httplib =  "9bbb4741b4f7c8fc5083c8a56d8d301a8abc25a3"
 SRCREV_FORMAT = "WifiEmulator_cpp-httplib"
 
 SRC_URI = "git://github.com/rdkcentral/OneWifiTestSuite.git;protocol=https;branch=main;name=WifiEmulator"
-SRCREV_WifiEmulator = "09a6a261122490be9aeaa7e2c0f74204e21bdda8"
+SRCREV_WifiEmulator = "b6c654f173637e32c2baa08a0b2ba7cd008e69e0"
 SRCREV_FORMAT = "WifiEmulator"
 
 SRC_URI += "git://github.com/yhirose/cpp-httplib;protocol=https;branch=master;destsuffix=${S}/src/external_agent_cci/temp_http_server;name=cpp-httplib;subdir=cpp-httplib"

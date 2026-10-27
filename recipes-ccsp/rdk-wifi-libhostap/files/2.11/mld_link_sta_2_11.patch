@@ -251,12 +251,17 @@ diff --git a/source/hostap-2.11/src/ap/sta_info.c b/source/hostap-2.11/src/ap/st
 index 9099f60..5714721 100644
 --- a/source/hostap-2.11/src/ap/sta_info.c
 +++ b/source/hostap-2.11/src/ap/sta_info.c
-@@ -215,8 +215,18 @@ void set_wpa_sm_for_each_partner_link(struct hostapd_data *hapd,
+@@ -215,13 +215,22 @@ void set_wpa_sm_for_each_partner_link(st
  			continue;
  
  		lsta = ap_get_sta(lhapd, psta->addr);
--		if (lsta)
+-		if (lsta) {
+-			if (lsta->wpa_sm && lsta->wpa_sm != wpa_sm)
+-				wpa_printf(MSG_DEBUG,
+-					   "AP MLD: Replacing lsta->wpa_sm %p with %p for a partner link",
+-					   lsta->wpa_sm, wpa_sm);
 -			lsta->wpa_sm = wpa_sm;
+-		}
 +		if (!lsta)
 +			continue;
 +#ifdef RDK_ONEWIFI
@@ -268,6 +273,10 @@ index 9099f60..5714721 100644
 +		     !psta->mld_info.links[lhapd->mld_link_id].valid))
 +			continue;
 +#endif /* RDK_ONEWIFI */
++		if (lsta->wpa_sm && lsta->wpa_sm != wpa_sm)
++			wpa_printf(MSG_DEBUG,
++				   "AP MLD: Replacing lsta->wpa_sm %p with %p for a partner link",
++				   lsta->wpa_sm, wpa_sm);
 +		lsta->wpa_sm = wpa_sm;
  	}
  }
