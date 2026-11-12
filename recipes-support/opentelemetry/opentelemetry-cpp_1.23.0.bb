@@ -18,12 +18,12 @@ SRC_URI = "git://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;
           "
 # Pin to the commit you already used for reproducibility:
 SRCREV_otel-sdk = "ea1f0d61ce5baa5584b097266bf133d1f31e3607"
-SRCREV_instrumentation = "4609b70fb8d4703559b5f697b861630bd79cb845"
+SRCREV_instrumentation = "48fed4c2c110bcc4325cccdc4d83d720d9c5a978"
 
 SRCREV_FORMAT = "otel-sdk_instrumentation"
 
 BASEVERSION = "1.23.0"
-PV = "0.1.2"
+PV = "0.1.5"
 
 S = "${WORKDIR}/git"
 

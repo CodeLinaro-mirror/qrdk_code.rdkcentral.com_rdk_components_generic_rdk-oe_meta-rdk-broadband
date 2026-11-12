@@ -6,7 +6,7 @@ INSANE_SKIP += "license"
 LICENSE = "CLOSED"
 
 # Version
-PV = "0.1.2"
+PV = "0.1.5"
 PR = "r0"
 
 # Source location - opentelemetry-collector folder from meta layer
@@ -15,7 +15,7 @@ SRC_URI = " \
 "
 
 SRCREV_FORMAT = "rdkcol"
-SRCREV_rdkcol = "4609b70fb8d4703559b5f697b861630bd79cb845"
+SRCREV_rdkcol = "48fed4c2c110bcc4325cccdc4d83d720d9c5a978"
 
 inherit comcast-package-deploy
 
