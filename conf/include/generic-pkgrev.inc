@@ -7,7 +7,7 @@ def pv_for_branch(d, default_pv):
         return "{}+git${{SRCPV}}".format(default_pv)
     return default_pv
 
-PV:pn-ccsp-adv-security = "${@pv_for_branch(d, '2.2.1_stable2_20261023')}"
+PV:pn-ccsp-adv-security = "${@pv_for_branch(d, '2.2.1_stable2_20261201')}"
 PR:pn-ccsp-adv-security = "r0"
 
 PV:pn-ccsp-cm-agent = "${@pv_for_branch(d, '2.2.0_stable2_20261009')}"
@@ -25,7 +25,7 @@ PR:pn-ccsp-cr = "r0"
 PV:pn-ccsp-dmcli = "${@pv_for_branch(d, '2.1.0_stable2_20260522')}"
 PR:pn-ccsp-dmcli = "r0"
 
-PV:pn-ccsp-eth-agent = "${@pv_for_branch(d, '2.1.0_stable2_20261119')}"
+PV:pn-ccsp-eth-agent = "${@pv_for_branch(d, '2.1.0_stable2_20261201')}"
 PR:pn-ccsp-eth-agent = "r0"
 
 PV:pn-ccsp-gwprovapp = "${@pv_for_branch(d, '2.2.0_stable2_20261119')}"
@@ -55,28 +55,28 @@ PR:pn-ccsp-moca = "r0"
 PV:pn-ccsp-mta-agent = "${@pv_for_branch(d, '2.1.1_stable2_20261119')}"
 PR:pn-ccsp-mta-agent = "r0"
 
-PV:pn-ccsp-p-and-m = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
+PV:pn-ccsp-p-and-m = "${@pv_for_branch(d, '2.3.0_stable2_20261201')}"
 PR:pn-ccsp-p-and-m = "r0"
 
 PV:pn-ccsp-psm = "${@pv_for_branch(d, '2.0.0_stable2_20260904')}"
 PR:pn-ccsp-psm = "r0"
 
-PV:pn-ccsp-snmp-pa = "${@pv_for_branch(d, '2.0.0_stable2_20260807')}"
+PV:pn-ccsp-snmp-pa = "${@pv_for_branch(d, '2.0.0_stable2_20261201')}"
 PR:pn-ccsp-snmp-pa = "r0"
 
 PV:pn-ccsp-tr069-pa = "${@pv_for_branch(d, '2.3.0_stable2_20260617')}"
 PR:pn-ccsp-tr069-pa = "r0"
 
-PV:pn-ccsp-webui-bci-jst = "${@pv_for_branch(d, '2.2.0_stable2_20261119')}"
+PV:pn-ccsp-webui-bci-jst = "${@pv_for_branch(d, '2.2.0_stable2_20261201')}"
 PR:pn-ccsp-webui-bci-jst = "r0"
 
-PV:pn-ccsp-webui-bci-php = "${@pv_for_branch(d, '2.2.0_stable2_20261119')}"
+PV:pn-ccsp-webui-bci-php = "${@pv_for_branch(d, '2.2.0_stable2_20261201')}"
 PR:pn-ccsp-webui-bci-php = "r0"
 
-PV:pn-ccsp-webui-jst = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
+PV:pn-ccsp-webui-jst = "${@pv_for_branch(d, '2.3.0_stable2_20261201')}"
 PR:pn-ccsp-webui-jst = "r0"
 
-PV:pn-ccsp-webui-php = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
+PV:pn-ccsp-webui-php = "${@pv_for_branch(d, '2.3.0_stable2_20261201')}"
 PR:pn-ccsp-webui-php = "r0"
 
 PV:pn-ccsp-xconf = "${@pv_for_branch(d, '2.0.0_stable2_20261119')}"
@@ -157,10 +157,10 @@ PR:pn-rdk-cellularmanager = "r0"
 PV:pn-start-parodus = "${@pv_for_branch(d, '2.0.0_stable2_20260709')}"
 PR:pn-start-parodus = "r0"
 
-PV:pn-test-and-diagnostic = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
+PV:pn-test-and-diagnostic = "${@pv_for_branch(d, '2.3.0_stable2_20261201')}"
 PR:pn-test-and-diagnostic = "r0"
 
-PV:pn-utopia = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
+PV:pn-utopia = "${@pv_for_branch(d, '2.3.0_stable2_20261201')}"
 PR:pn-utopia = "r0"
 
 PV:pn-sysint-broadband = "${@pv_for_branch(d, '1.2.0_stable2_20261119')}"
@@ -168,3 +168,9 @@ PR:pn-sysint-broadband = "r0"
 
 PV:pn-ccsp-dhcp-mgr = "${@pv_for_branch(d, '1.3.0_stable2_20261104')}"
 PR:pn-ccsp-dhcp-mgr = "r0"
+
+PV:pn-parodus2ccsp = "${@pv_for_branch(d, '1.0.4')}"
+PR:pn-parodus2ccsp = "r0"
+
+PV:pn-mqttcm = "${@pv_for_branch(d, '1.0.0')}"
+PR:pn-mqttcm = "r0"
