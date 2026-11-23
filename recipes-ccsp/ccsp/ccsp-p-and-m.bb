@@ -6,16 +6,19 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 RPROVIDES:${PN} = "ccsp-p-and-m"
 
 DEPENDS = "ccsp-common-library webconfig-framework ccsp-lm-lite telemetry ccsp-hotspot mountutils"
-
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'Disable_OTEL', '', 'opentelemetry-cpp', d)}"
 DEPENDS:append = " utopia hal-cm hal-dhcpv4c hal-ethsw hal-mso_mgmt hal-mta hal-platform hal-vlan hal-wifi curl ccsp-misc ccsp-hotspot cjson libsyswrapper cjson trower-base64 msgpack-c nanomsg wrp-c libparodus rbus remotedebugger"
-DEPENDS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'no_moca_support', '', 'hal-moca', d)}"
-DEPENDS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'systemd', 'systemd', '', d)}"
-DEPENDS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'enable_rdkscheduler', 'rdk-scheduler', " ", d)}"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'no_moca_support', '', 'hal-moca', d)}"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd', '', d)}"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'enable_rdkscheduler', 'rdk-scheduler', " ", d)}"
 
-DEPENDS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
-DEPENDS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'fwupgrade_manager', ' hal-fwupgrade', '',d)}"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
+DEPENDS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'fwupgrade_manager', ' hal-fwupgrade', '',d)}"
+DEPENDS:append = "${@bb.utils.contains('DISTRO_FEATURES', 'iana_timezone', ' tzcode-iana', '', d)}"
 
 RDEPENDS:${PN}:append = " cjson trower-base64 msgpack-c nanomsg wrp-c libparodus remotedebugger"
+RDEPENDS:${PN}:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'Disable_OTEL', '', 'rdk-otel-collector', d)}"
+RDEPENDS:${PN}:append = "${@bb.utils.contains('DISTRO_FEATURES', 'iana_timezone', ' tzcode-iana', '', d)}"
 
 RDEPENDS:${PN}-ccsp:append = " bash"
 RDEPENDS:${PN}-ccsp:remove_morty = "bash"
@@ -45,10 +48,12 @@ CFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'safec', '', ' -DS
 CFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'wbCfgTestApp', '-DWEBCFG_TEST_SIM', '', d)}"
 CFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'ethstats', '-DETH_STATS_ENABLED', '', d)}"
 CFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'wifimotion', '-DFEATURE_COGNITIVE_WIFIMOTION', '', d)}"
+CFLAGS:append = "${@bb.utils.contains('DISTRO_FEATURES', 'iana_timezone', ' -D_USE_TIMEZONE_ ', '', d)}"
 LDFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'rdkb_wan_manager', '-lnanomsg', '', d)}"
 LDFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'fwupgrade_manager', '-lfw_upgrade', '', d)}"
 LDFLAGS:append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'enable_rdkscheduler', '-lrdk_scheduler', " ", d)}"
 CFLAGS:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'NFT_Enable', '-DNFT_ENABLE', '', d)}"
+LDFLAGS:append = "${@bb.utils.contains('DISTRO_FEATURES', 'iana_timezone', ' -lzdump ', '', d)}"
 
 CFLAGS:append = " \
     -I${STAGING_INCDIR} \
@@ -87,6 +92,8 @@ EXTRA_OECONF:append += " --enable-hotspotsupport=${ENABLE_HOTSPOT}"
 
 ENABLE_ONESTACK = "--enable-onestacksupport=${@bb.utils.contains('DISTRO_FEATURES', 'OneStack', 'yes', 'no', d)}"
 EXTRA_OECONF:append = " ${ENABLE_ONESTACK}"
+
+EXTRA_OECONF:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'Disable_OTEL', '', '--enable-tp', d)}"
 
 CFLAGS:append = " -DCONFIG_VENDOR_CUSTOMER_COMCAST -DCONFIG_INTERNET2P0 -DUSE_REMOTE_DEBUGGER"
 ENABLE_MCAST_SERVICE = "${@bb.utils.contains('DISTRO_FEATURES', 'no_utopia_mcast', 'no', 'yes', d)}"

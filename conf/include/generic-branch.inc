@@ -22,6 +22,12 @@ def branch_update(d):
         return 'branch=develop'
     return 'nobranch=1'
 
+def parodus2ccsp_branch(d):
+    distro_features = d.getVar('DISTRO_FEATURES', True) or ''
+    if 'webconfig_phase1' in distro_features:
+        return 'branch=webconfig_phase1'
+    return branch_update(d)
+
 BRANCH_ccsp_adv_security = "${@branch_update(d)}"
 BRANCH_ccsp_cm_agent = "${@branch_update(d)}"
 BRANCH_ccsp_common_library = "${@branch_update(d)}"
@@ -65,3 +71,5 @@ BRANCH_test_and_diagnostic = "${@branch_update(d)}"
 BRANCH_utopia = "${@branch_update(d)}"
 BRANCH_ccsp-dhcp-mgr = "${@branch_update(d)}"
 BRANCH_sysint-broadband = "${@branch_update(d)}"
+BRANCH_parodus2ccsp = "${@parodus2ccsp_branch(d)}"
+BRANCH_mqttcm = "${@branch_update(d)}"
