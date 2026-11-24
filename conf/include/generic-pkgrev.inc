@@ -28,7 +28,7 @@ PR_pn-ccsp-dmcli = "r0"
 PV_pn-ccsp-eth-agent = "${@pv_for_branch(d, '2.1.0_stable2_20261119')}"
 PR_pn-ccsp-eth-agent = "r0"
 
-PV_pn-ccsp-gwprovapp = "${@pv_for_branch(d, '2.3.0_stable2_20261023')}"
+PV_pn-ccsp-gwprovapp = "${@pv_for_branch(d, '2.2.0_stable2_20261119')}"
 PR_pn-ccsp-gwprovapp = "r0"
 
 PV_pn-ccsp-gwprovapp-ethwan = "${@pv_for_branch(d, '1.0.0')}"
@@ -73,13 +73,13 @@ PR_pn-ccsp-webui-bci-jst = "r0"
 PV_pn-ccsp-webui-bci-php = "${@pv_for_branch(d, '2.2.0_stable2_20261119')}"
 PR_pn-ccsp-webui-bci-php = "r0"
 
-PV_pn-ccsp-webui-jst = "${@pv_for_branch(d, '2.3.0_stable2_20261104')}"
+PV_pn-ccsp-webui-jst = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
 PR_pn-ccsp-webui-jst = "r0"
 
-PV_pn-ccsp-webui-php = "${@pv_for_branch(d, '2.3.0_stable2_20261104')}"
+PV_pn-ccsp-webui-php = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
 PR_pn-ccsp-webui-php = "r0"
 
-PV_pn-ccsp-xconf = "${@pv_for_branch(d, '2.0.0_stable2_20260928')}"
+PV_pn-ccsp-xconf = "${@pv_for_branch(d, '2.0.0_stable2_20261119')}"
 PR_pn-ccsp-xconf = "r0"
 
 PV_pn-ccsp-xdns = "${@pv_for_branch(d, '1.2.0_stable2_20260916')}"
@@ -127,7 +127,7 @@ PR_pn-hal-vlan-generic = "r0"
 PV_pn-hal-wifi-generic = "${@pv_for_branch(d, '2.1.0')}"
 PR_pn-hal-wifi-generic = "r0"
 
-PV_pn-harvester = "${@pv_for_branch(d, '2.1.0_stable2_20260605')}"
+PV_pn-harvester = "${@pv_for_branch(d, '2.1.0_stable2_20261119')}"
 PR_pn-harvester = "r0"
 
 PV_pn-json-hal-lib = "${@pv_for_branch(d, '2.1.0')}"
@@ -142,7 +142,7 @@ PR_pn-lanmanager = "r0"
 PV_pn-notify-comp = "${@pv_for_branch(d, '1.3.0_stable2_20260619')}"
 PR_pn-notify-comp = "r0"
 
-PV_pn-ovs-agent = "${@pv_for_branch(d, '2.2.0_stable2_20260904')}"
+PV_pn-ovs-agent = "${@pv_for_branch(d, '2.2.0_stable2_20261119')}"
 PR_pn-ovs-agent = "r0"
 
 PV_pn-powermgr = "${@pv_for_branch(d, '2.1.0_stable2_20260605')}"
@@ -163,7 +163,7 @@ PR_pn-test-and-diagnostic = "r0"
 PV_pn-utopia = "${@pv_for_branch(d, '2.3.0_stable2_20261119')}"
 PR_pn-utopia = "r0"
 
-PV_pn-sysint-broadband = "${@pv_for_branch(d, '1.2.0_stable2_20260928')}"
+PV_pn-sysint-broadband = "${@pv_for_branch(d, '1.2.0_stable2_20261119')}"
 PR_pn-sysint-broadband = "r0"
 
 PV_pn-ccsp-dhcp-mgr = "${@pv_for_branch(d, '1.3.0_stable2_20261104')}"
