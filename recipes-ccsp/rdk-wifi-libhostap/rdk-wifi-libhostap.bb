@@ -113,6 +113,7 @@ SRC_URI += " \
         file://${HOSTAPD_PV}/prune_assoc_deauth_2_11.patch \
         file://${HOSTAPD_PV}/mld_link_sta_2_11.patch \
         file://${HOSTAPD_PV}/rx_leave_no_drv_remove_2_11.patch \
+        file://${HOSTAPD_PV}/ml_probe_6g_non_inherit_211.patch \
     ','', d)} \
 "
 
