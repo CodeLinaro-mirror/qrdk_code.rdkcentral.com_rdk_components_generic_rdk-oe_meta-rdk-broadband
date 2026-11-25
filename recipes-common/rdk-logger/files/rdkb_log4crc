@@ -170,6 +170,7 @@
     <rollingpolicy name="RDMAGENT_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="IGNITE_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="STAGE_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="LPMMANAGER_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
 
     <appender name="TR69rollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="TR69log.txt" layout="comcast_dated" rollingpolicy="TR69_rollingpolicy"/>
     <appender name="MWOrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="MWO.log" layout="comcast_dated" rollingpolicy="MWO_rollingpolicy"/>
@@ -281,6 +282,7 @@
     <appender name="IGNITErollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="ignite.log" layout="comcast_dated" rollingpolicy="IGNITE_rollingpolicy"/>
     <appender name="STAGErollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="stage_agent.log" layout="comcast_dated" rollingpolicy="STAGE_rollingpolicy"/>
     <appender name="stdout" type="stream_env" layout="comcast_dated"/>
+    <appender name="LPMMANAGERrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="LpmManager.txt" layout="comcast_dated" rollingpolicy="LPMMANAGER_rollingpolicy"/>
 
     <!--
         Priorities (log levels)
@@ -417,4 +419,5 @@
     <category name="LOG.RDK.RDMAGENT" priority="info" appender="RDMAGENTrollingfileappender"/>
     <category name="LOG.RDK.IGNITE" priority="info" appender="IGNITErollingfileappender"/>
     <category name="LOG.RDK.STAGE" priority="info" appender="STAGErollingfileappender"/>
+    <category name="LOG.RDK.LPMMANAGER" priority="info" appender="LPMMANAGERrollingfileappender"/>
 </log4c>
