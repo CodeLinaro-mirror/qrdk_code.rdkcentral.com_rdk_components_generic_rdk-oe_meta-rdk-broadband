@@ -45,7 +45,7 @@ index 88906a6..391b8b2 100644
 +	 *	bits 3-5 : Maximum Transmit Power Interpretation
 +	 *	bits 6-7 : Maximum Transmit Power Category
 +	 */
-+	*eid++ = (tx_pwr_count + 1) | (tx_pwr_intrpn << 3) | (tx_pwr_cat << 6);
++	*eid++ = tx_pwr_count | (tx_pwr_intrpn << 3) | (tx_pwr_cat << 6);
 +
 +	/* Maximum Transmit Power field */
 +	for (i = 0; i < (1 << tx_pwr_count); i++)
@@ -56,7 +56,7 @@ index 88906a6..391b8b2 100644
  
  /*
   * TODO: Extract power limits from channel data after 6G regulatory
-@@ -7023,8 +7046,45 @@ u8 * hostapd_eid_txpower_envelope(struct hostapd_data *hapd, u8 *eid)
+@@ -7023,8 +7046,52 @@ u8 * hostapd_eid_txpower_envelope(struct hostapd_data *hapd, u8 *eid)
  	if (is_6ghz_op_class(iconf->op_class)) {
  		enum max_tx_pwr_interpretation tx_pwr_intrpn;
  
@@ -86,8 +86,8 @@ index 88906a6..391b8b2 100644
 +			tx_pwr_count = 3;
 +			break;
 +		case CONF_OPER_CHWIDTH_320MHZ:
-+			/* Max Transmit Power count = 3 (20, 40, 80, 160/80+80 MHz, 320 MHz) */
-+			tx_pwr_count = 4;
++			/* Max Transmit Power count = 3 (20, 40, 80, 160/80+80 MHz), 320 MHz in extension */
++			tx_pwr_count = 3;
 +			break;
 +
 +		default:
@@ -95,16 +95,23 @@ index 88906a6..391b8b2 100644
 +		}
 +
 +		if (iconf->reg_def_cli_eirp != -1 /*&&
-+		    he_reg_is_sp(iconf->he_6ghz_reg_pwr_type)*/)
++		    he_reg_is_sp(iconf->he_6ghz_reg_pwr_type)*/) {
++			u8 *tpe = eid;
++
 +			eid = hostapd_add_tpe_info(
 +				eid, tx_pwr_count, REGULATORY_CLIENT_EIRP,
 +				REG_DEFAULT_CLIENT,
 +				hapd->iconf->reg_def_cli_eirp);
++			if (hostapd_get_oper_chwidth(iconf) == CONF_OPER_CHWIDTH_320MHZ) {
++				tpe[1]++;
++				*eid++ = hapd->iconf->reg_def_cli_eirp;
++			}
++		}
 +
  		tx_pwr_intrpn = REGULATORY_CLIENT_EIRP_PSD;
  
  		/* Default Transmit Power Envelope for Global Operating Class */
-@@ -7033,7 +7089,7 @@ u8 * hostapd_eid_txpower_envelope(struct hostapd_data *hapd, u8 *eid)
+@@ -7033,7 +7096,7 @@ u8 * hostapd_eid_txpower_envelope(struct hostapd_data *hapd, u8 *eid)
  		else
  			tx_pwr = REG_PSD_MAX_TXPOWER_FOR_DEFAULT_CLIENT * 2;
  
@@ -113,7 +120,7 @@ index 88906a6..391b8b2 100644
  					   REG_DEFAULT_CLIENT, tx_pwr);
  
  		/* Indoor Access Point must include an additional TPE for
-@@ -7044,19 +7100,12 @@ u8 * hostapd_eid_txpower_envelope(struct hostapd_data *hapd, u8 *eid)
+@@ -7044,19 +7107,12 @@ u8 * hostapd_eid_txpower_envelope(struct hostapd_data *hapd, u8 *eid)
  				tx_pwr = hapd->iconf->reg_sub_cli_eirp_psd;
  			else
  				tx_pwr = REG_PSD_MAX_TXPOWER_FOR_SUBORDINATE_CLIENT * 2;

@@ -1,0 +1,21 @@
+--- a/source/hostap-2.11/src/ap/beacon.c
++++ b/source/hostap-2.11/src/ap/beacon.c
+@@ -1181,6 +1181,18 @@
+ 		epos = hostapd_probe_resp_fill_elems(
+ 			link, &sta_info_params, epos,
+ 			EHT_ML_MAX_STA_PROF_LEN - 2, 1);
++		if (is_6ghz_op_class(link->iconf->op_class) &&
++		    !is_6ghz_op_class(hapd->iconf->op_class)) {
++			*epos++ = WLAN_EID_EXTENSION;
++			*epos++ = 7;
++			*epos++ = WLAN_EID_EXT_NON_INHERITANCE;
++			*epos++ = 4;
++			*epos++ = WLAN_EID_HT_CAP;
++			*epos++ = WLAN_EID_HT_OPERATION;
++			*epos++ = WLAN_EID_VHT_CAP;
++			*epos++ = WLAN_EID_VHT_OPERATION;
++			*epos++ = 0;
++		}
+ 		link_info->resp_sta_profile_len = epos - buf;
+ 		os_free(link_info->resp_sta_profile);
+ 		link_info->resp_sta_profile = os_memdup(
