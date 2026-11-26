@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 SRC_URI = "git://github.com/rdk-gdcs/wei.git;protocol=https;branch=main;name=wei"
 
-SRCREV_wei = "56214798c1fca2f460c07019a086e518714e453a"
+SRCREV_wei = "6a15c89be842bec89dd1c2201caa017c371d3cf7"
 
 SRCREV_FORMAT = "wei"
 PV = "${RDK_RELEASE}+git${SRCPV}"
