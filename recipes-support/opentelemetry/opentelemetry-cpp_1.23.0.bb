@@ -14,7 +14,7 @@ DEPENDS = "nlohmann-json curl protobuf protobuf-native utopia"
 
 # Fetch opentelemetry-cpp with submodules (equivalent to --recurse-submodules)
 SRC_URI = "git://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=${OTEL_VERSION};submodules=1;name=otel-sdk \
-           git://github.com/rdk-common/rdk-distributed-tracer.git;protocol=https;destsuffix=rdk-distributed-tracer;name=instrumentation \
+           git://github.com/rdk-common/rdk-distributed-tracer;protocol=ssh;destsuffix=rdk-distributed-tracer;name=instrumentation \
           "
 # Pin to the commit you already used for reproducibility:
 SRCREV_otel-sdk = "ea1f0d61ce5baa5584b097266bf133d1f31e3607"
