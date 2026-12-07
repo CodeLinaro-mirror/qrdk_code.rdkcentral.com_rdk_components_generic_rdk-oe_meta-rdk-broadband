@@ -17,8 +17,6 @@ SRC_URI = " \
 SRCREV_FORMAT = "rdkcol"
 SRCREV_rdkcol = "48fed4c2c110bcc4325cccdc4d83d720d9c5a978"
 
-inherit comcast-package-deploy
-
 RDKCOL_DIR = "${WORKDIR}/rdk-distributed-tracer/rdk-otel-collector"
 S = "${RDKCOL_DIR}/opentelemetry-collector"
 
