@@ -41,6 +41,9 @@ do_compile_prepend () {
     if ${@bb.utils.contains('DISTRO_FEATURES', 'CONFIG_IEEE80211BE', 'true', 'false', d)}; then
         sed -i '2i <?define MLO_SUPPORTED=True?>' ${S}/config/TR181-AdvSecurity.xml
     fi
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'NETWORK_INTELLIGENCE', 'true', 'false', d)}; then
+        sed -i '2i <?define NETWORK_INTELLIGENCE=True?>' ${S}/config/TR181-AdvSecurity.xml
+    fi
     (${PYTHON} ${STAGING_BINDIR_NATIVE}/dm_pack_code_gen.py ${S}/config/TR181-AdvSecurity.xml ${S}/source/AdvSecuritySsp/dm_pack_datamodel.c)
 }
 

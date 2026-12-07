@@ -3,3 +3,4 @@ RDEPENDS_packagegroup-rdk-oss-broadband += "${@bb.utils.contains('DISTRO_FEATURE
 RDEPENDS_packagegroup-rdk-oss-broadband += "${@bb.utils.contains('DISTRO_FEATURES', 'NFT_Enable', 'libmnl', '', d)}"
 RDEPENDS_packagegroup-rdk-oss-broadband += "${@bb.utils.contains('DISTRO_FEATURES', 'NFT_Enable', 'libnftnl', '', d)}"
 RDEPENDS_packagegroup-rdk-oss-broadband += "${@bb.utils.contains('DISTRO_FEATURES', 'NFT_Enable', 'nftables', '', d)}"
+RDEPENDS_packagegroup-rdk-oss-broadband += "${@bb.utils.contains('DISTRO_FEATURES', 'iana_timezone', ' tzcode-iana tzdata', '', d)}"
