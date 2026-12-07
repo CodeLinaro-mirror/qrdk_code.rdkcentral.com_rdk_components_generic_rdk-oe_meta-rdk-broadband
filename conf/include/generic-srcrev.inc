@@ -51,6 +51,9 @@ SRCREV_test_and_diagnostic = "52a9440dd7f508ff637aafeee01a2830b5bc67c9"
 SRCREV_utopia = "9015752361d85f7f7b80812c80845331d2cfc8f1"
 SRCREV_sysint-broadband = "907219e49640d9719ddd9fa58a76484bf5c46606"
 SRCREV_ccsp-dhcp-mgr = "ce9602ad54434bf8d277e933401935d50acf3423"
+SRCREV_parodus2ccsp = "9094d28c92c3fb47f9b9434b28d2d88fb2a9ff0b"
+SRCREV_parodus2ccsp_phase1 = "d26d16eb4a85348404259178a48bfcdc49830463"
+SRCREV_mqttcm = "284aa564217af913d1af6461afea883c50e18728"
 
 def srcrev_for_branch(d, default_rev):
     branch = d.getVar('PROJECT_BRANCH', True) or ''
@@ -61,6 +64,12 @@ def srcrev_for_branch(d, default_rev):
     if 'sprint' in branch:
         return '${AUTOREV}'
     return default_rev
+
+def parodus2ccsp_srcrev(d):
+    distro_features = d.getVar('DISTRO_FEATURES', True) or ''
+    if 'webconfig_phase1' in distro_features:
+        return srcrev_for_branch(d, d.getVar('SRCREV_parodus2ccsp_phase1', True))
+    return srcrev_for_branch(d, d.getVar('SRCREV_parodus2ccsp', True))
 
 #######################################################################
 # Update SRCREV_pn here for custom build verification in sprint
@@ -119,3 +128,5 @@ SRCREV_pn-test-and-diagnostic = "${@srcrev_for_branch(d, '${SRCREV_test_and_diag
 SRCREV_pn-utopia = "${@srcrev_for_branch(d, '${SRCREV_utopia}')}"
 SRCREV_pn-ccsp-dhcp-mgr = "${@srcrev_for_branch(d, '${SRCREV_ccsp-dhcp-mgr}')}"
 SRCREV_sysintbroadband_pn-sysint-broadband = "${@srcrev_for_branch(d, '${SRCREV_sysint-broadband}')}"
+SRCREV_pn-parodus2ccsp = "${@parodus2ccsp_srcrev(d)}"
+SRCREV_pn-mqttcm = "${@srcrev_for_branch(d, '${SRCREV_mqttcm}')}"

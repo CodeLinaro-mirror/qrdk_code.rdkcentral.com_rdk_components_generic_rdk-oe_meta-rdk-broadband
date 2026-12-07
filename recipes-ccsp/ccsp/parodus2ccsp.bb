@@ -1,7 +1,7 @@
 SUMMARY = "parodus2ccsp client library"
 SECTION = "libs"
 DESCRIPTION = "C client library for parodus2ccsp"
-HOMEPAGE = "https://github.com/Comcast/parodus2ccsp"
+HOMEPAGE = "https://github.com/rdkcentral/parodus2ccsp"
 
 DEPENDS = "cjson msgpack-c rdk-logger dbus ccsp-common-library trower-base64 cimplog wdmp-c nanomsg wrp-c libparodus breakpad breakpad-wrapper utopia libunpriv rbus"
 DEPENDS_append = "${@bb.utils.contains("DISTRO_FEATURES", "webconfig", " curl webcfg ", " ", d)}"
@@ -13,19 +13,15 @@ RDEPENDS_${PN}_append = "${@bb.utils.contains("DISTRO_FEATURES", "webconfig_phas
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
-SRCREV = "${@bb.utils.contains("DISTRO_FEATURES", "webconfig_phase1", "d26d16eb4a85348404259178a48bfcdc49830463", "8cf570c518612c3752c06e7c542b4fb2d06d6af4" , d)}"
-
 do_configure_prepend () {
     (${PYTHON} ${STAGING_BINDIR_NATIVE}/dm_pack_code_gen.py ${S}/source/arch/intel_usg/boards/rdkb_atom/config/comcast/WebpaAgent.xml ${S}/source/broadband/dm_pack_datamodel.c)
 }
 
-BRANCH = "${@bb.utils.contains("DISTRO_FEATURES", "webconfig_phase1", "webconfig_phase1", "master", d)}"
 SRC_URI = "\
-    git://github.com/xmidt-org/parodus2ccsp.git;branch=${BRANCH};protocol=https  \
+    ${CMF_GITHUB_ROOT}/parodus2ccsp;protocol=https;${BRANCH_parodus2ccsp}  \
     file://WebPA_drop_root.patch \
     file://WebPA_getValues.patch \
     "
-PV = "git+${SRCPV}"
 S = "${WORKDIR}/git"
 require ccsp_common.inc
 

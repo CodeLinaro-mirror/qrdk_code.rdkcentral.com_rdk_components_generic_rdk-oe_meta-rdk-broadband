@@ -168,3 +168,9 @@ PR_pn-sysint-broadband = "r0"
 
 PV_pn-ccsp-dhcp-mgr = "${@pv_for_branch(d, '1.3.0_stable2_20261104')}"
 PR_pn-ccsp-dhcp-mgr = "r0"
+
+PV_pn-parodus2ccsp = "${@pv_for_branch(d, '1.0.4')}"
+PR_pn-parodus2ccsp = "r0"
+
+PV_pn-mqttcm = "${@pv_for_branch(d, '1.0.0')}"
+PR_pn-mqttcm = "r0"
