@@ -5,7 +5,8 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 SRC_URI = "git://github.com/rdkcentral/rdkb-halif-platform.git;protocol=https;branch=main"
-SRCREV = "c99e7071a83a695cbdb9ed7b70c0e340a4eab15f"
+SRCREV = "e1df08ec473532db47a2e3a5a16832cd2a4060a7"
+
 
 S = "${WORKDIR}/git"
 
