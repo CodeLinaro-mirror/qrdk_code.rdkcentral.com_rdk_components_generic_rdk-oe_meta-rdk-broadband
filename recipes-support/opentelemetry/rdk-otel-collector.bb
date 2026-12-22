@@ -11,17 +11,23 @@ PR = "r0"
 
 # Source location - opentelemetry-collector folder from meta layer
 SRC_URI = " \
-        git://github.com/rdk-common/rdk-distributed-tracer;protocol=ssh;destsuffix=rdk-distributed-tracer;name=rdkcol \
+        git://github.com/rdk-common/rdk-distributed-tracer;protocol=ssh;destsuffix=rdk-distributed-tracer;name=rdkcol;nobranch=1 \
 "
 
 SRCREV_FORMAT = "rdkcol"
 SRCREV_rdkcol = "48fed4c2c110bcc4325cccdc4d83d720d9c5a978"
 
 RDKCOL_DIR = "${WORKDIR}/rdk-distributed-tracer/rdk-otel-collector"
+RDKCOL_DIR_wrynose = "${UNPACKDIR}/rdk-distributed-tracer/rdk-otel-collector"
 S = "${RDKCOL_DIR}/opentelemetry-collector"
+
+# The SDK bridge references Abseil Status directly; retain this library even
+# though CMake's generated link command places LDFLAGS before the object files.
+LDFLAGS_append_wrynose = " -L${STAGING_LIBDIR} -Wl,--no-as-needed -labsl_status -Wl,--as-needed"
 
 # Dependencies
 DEPENDS = "curl libmicrohttpd json-c libyaml opentelemetry-cpp rdkcertconfig openssl"
+DEPENDS_append_wrynose = " abseil-cpp"
 # Transitive link deps pulled in by RdkCertSelector / librdkconfig:
 #   safec         -> _memset_s_chk
 #   libsyswrapper -> v_secure_popen / v_secure_pclose (secure_wrapper)

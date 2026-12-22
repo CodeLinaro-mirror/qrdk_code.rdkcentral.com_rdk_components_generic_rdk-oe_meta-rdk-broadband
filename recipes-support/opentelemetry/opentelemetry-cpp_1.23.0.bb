@@ -14,7 +14,7 @@ DEPENDS = "nlohmann-json curl protobuf protobuf-native utopia"
 
 # Fetch opentelemetry-cpp with submodules (equivalent to --recurse-submodules)
 SRC_URI = "git://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=${OTEL_VERSION};submodules=1;name=otel-sdk \
-           git://github.com/rdk-common/rdk-distributed-tracer;protocol=ssh;destsuffix=rdk-distributed-tracer;name=instrumentation \
+           git://github.com/rdk-common/rdk-distributed-tracer;protocol=ssh;destsuffix=rdk-distributed-tracer;name=instrumentation;nobranch=1 \
           "
 # Pin to the commit you already used for reproducibility:
 SRCREV_otel-sdk = "ea1f0d61ce5baa5584b097266bf133d1f31e3607"
@@ -25,14 +25,17 @@ SRCREV_FORMAT = "otel-sdk_instrumentation"
 BASEVERSION = "1.23.0"
 PV = "0.1.5"
 
-S = "${WORKDIR}/git"
+S_kirkstone = "${WORKDIR}/git"
+S_dunfell = "${WORKDIR}/git"
 
-# Fetch the opentelemetry-proto repository (use git fetch). We place it under ${WORKDIR}/opentelemetry-proto
-# This avoids relying on an archive tag that may not exist.
+# Wrynose uses the pinned Git tag to avoid the unstable GitHub archive QA failure.
 SRC_URI += " \
     https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.7.0.tar.gz;subdir=opentelemetry-proto;downloadfilename=opentelemetry-proto-v1.7.0.tar.gz \
 "
 SRC_URI[sha256sum] = "11330d850f5e24d34c4246bc8cb21fcd311e7565d219195713455a576bb11bed"
+SRC_URI_remove_wrynose = "https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.7.0.tar.gz;subdir=opentelemetry-proto;downloadfilename=opentelemetry-proto-v1.7.0.tar.gz"
+SRC_URI_append_wrynose = " git://github.com/open-telemetry/opentelemetry-proto.git;protocol=https;branch=main;nobranch=1;destsuffix=opentelemetry-proto;name=otel-proto"
+SRCREV_otel-proto_wrynose = "8654ab7a5a43ca25fe8046e59dcd6935c3f76de0"
 
 SRCREV_FORMAT = "multiple"
 
@@ -77,9 +80,9 @@ FILES_${PN} += " /usr/lib/libopentelemetry*.so.* "
 # Robust copying of opentelemetry-proto checkout into CMake FetchContent expected location
 do_configure_prepend () {
     # BitBake git fetcher with destsuffix=opentelemetry-proto should place the checkout here
-    candidate1="${WORKDIR}/opentelemetry-proto"
+    candidate1="${UNPACKDIR}/opentelemetry-proto"
     # fallback: sometimes fetcher names differ; look for opentelemetry-proto* directories
-    candidate2="$(ls -d ${WORKDIR}/opentelemetry-proto* 2>/dev/null | head -n1 || true)"
+    candidate2="$(ls -d ${UNPACKDIR}/opentelemetry-proto* ${WORKDIR}/opentelemetry-proto* 2>/dev/null | head -n1 || true)"
     proto_dst="${B}/_deps/opentelemetry-proto-src"
 
     if [ -d "${candidate1}" ] ; then
@@ -126,6 +129,9 @@ do_configure_prepend () {
 }
 
 INSTRUMENTATION_DIR = "${WORKDIR}/rdk-distributed-tracer/instrumentation"
+INSTRUMENTATION_DIR_wrynose = "${UNPACKDIR}/rdk-distributed-tracer/instrumentation"
+INSTRUMENTATION_DEBUG_PREFIX_MAP = ""
+INSTRUMENTATION_DEBUG_PREFIX_MAP_wrynose = "-ffile-prefix-map=${WORKDIR}=/usr/src/debug/${PN}/${PV}"
 # Build RDK instrumentation library after OpenTelemetry
 do_compile_append() {
     cd ${WORKDIR}
@@ -135,7 +141,8 @@ do_compile_append() {
     cp ${INSTRUMENTATION_DIR}/rdk_otlp_instrumentation.h ${B}/
 
     # Build the instrumentation library
-    ${CXX} ${CXXFLAGS} ${LDFLAGS} -DRDKB_BUILD -shared -fPIC -std=c++17 \
+    ${CXX} ${CXXFLAGS} ${INSTRUMENTATION_DEBUG_PREFIX_MAP} \
+        ${LDFLAGS} -DRDKB_BUILD -shared -fPIC -std=c++17 \
         -Wl,-soname,librdk_otlp.so.1 \
         -I${B} \
         -I${S}/api/include \
